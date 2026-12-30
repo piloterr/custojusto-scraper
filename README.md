@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="CustoJusto Scraper API by Piloterr – scrape CustoJusto data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=custojusto-scraper"><img src="images/banner.png" alt="CustoJusto Scraper API by Piloterr – scrape CustoJusto data as JSON" width="100%"></a>
 </p>
 
 # CustoJusto Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=custojusto-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr CustoJusto Scraper API** lets you extract public data from CustoJusto as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **CustoJusto Ad API** — Read one CustoJusto ad, including price, location, rooms, area, description, and the seller.
-- **CustoJusto Search API** — List CustoJusto classifieds from a keyword or a category URL, with price, location, and seller.
+- **CustoJusto Ad API** — Read one CustoJusto ad with price, location, rooms, area, energy class, description, photos and seller.
+- **CustoJusto Search API** — Search CustoJusto classifieds in Portugal by keyword or category URL, with price, location, rooms, area and seller.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [CustoJusto Ad API](#custojusto-ad-api) | `/v2/custojusto/ad` | 200 | Read one CustoJusto ad, including price, location, rooms, area, description, and the seller. |
-| [CustoJusto Search API](#custojusto-search-api) | `/v2/custojusto/search` | 200 | List CustoJusto classifieds from a keyword or a category URL, with price, location, and seller. |
+| [CustoJusto Ad API](#custojusto-ad-api) | `/v2/custojusto/ad` | 200 | Read one CustoJusto ad with price, location, rooms, area, energy class, description, photos and seller. |
+| [CustoJusto Search API](#custojusto-search-api) | `/v2/custojusto/search` | 200 | Search CustoJusto classifieds in Portugal by keyword or category URL, with price, location, rooms, area and seller. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=custojusto-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## CustoJusto Ad API
 
-Read one CustoJusto ad, including price, location, rooms, area, description, and the seller.
+Read one CustoJusto ad with price, location, rooms, area, energy class, description, photos and seller.
 
 `GET | POST https://api.piloterr.com/v2/custojusto/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one CustoJusto ad, including price, location, rooms, area, description, and
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Ad URL. |
+| `query` | string | ✅ | URL of an ad on custojusto.pt, ending with the ad number. |
 
 ### Python example
 
@@ -177,32 +177,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `rooms` | string |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `area_sqm` | integer |  |
-| `category` | string |  |
-| `location` | string |  |
-| `posted_at` | string |  |
-| `reference` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Ad number. |
+| `url` | string | URL of the ad. |
+| `image` | string | Main photo URL. |
+| `price` | integer | Price in euros, or null. |
+| `rooms` | string | Room layout such as T3, or null. |
+| `title` | string | Title of the ad. |
+| `images` | string[] | Photo URLs. |
+| `area_sqm` | integer | Area in square metres, or null. |
+| `category` | string | Category of the ad. |
+| `location` | string | Parish, county and district. |
+| `posted_at` | string | Publication date, YYYY-MM-DD. |
+| `reference` | string | Reference given by the seller, or null. |
+| `attributes[]` | object[] | Rooms, area, energy class and construction year as name and value pairs. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `seller_type` | string |  |
-| `transaction` | string |  |
-| `price_display` | string |  |
-| `construction_year` | integer |  |
-| `energy_certificate` | string |  |
+| `description` | string | Text written by the seller. |
+| `seller_name` | string | Name shown for the seller. |
+| `seller_type` | string | company or private. |
+| `transaction` | string | sell, let or buy. |
+| `price_display` | string | Price written with the euro sign. |
+| `construction_year` | integer | Year of construction, or null. |
+| `energy_certificate` | string | Energy class, or null. |
 
 ## CustoJusto Search API
 
-List CustoJusto classifieds from a keyword or a category URL, with price, location, and seller.
+Search CustoJusto classifieds in Portugal by keyword or category URL, with price, location, rooms, area and seller.
 
 `GET | POST https://api.piloterr.com/v2/custojusto/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -210,7 +210,7 @@ List CustoJusto classifieds from a keyword or a category URL, with price, locati
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a CustoJusto category URL. |
+| `query` | string | ✅ | A keyword, or the URL of a CustoJusto category or results page. A keyword searches property ads. A URL is read as given, including its o page value. |
 
 ### Python example
 
@@ -296,28 +296,44 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "45586597",
-      "url": "https://www.custojusto.pt/porto/imobiliario/apartamentos/t3-novo-de-luxo-com-varanda-e--45586597",
-      "image": "https://prod-images.custojusto.pt/gallery/556653459-t3-novo-de-luxo-com-varanda-e-2-lugares-de-garagem-boavista.jpg",
-      "price": 822000,
-      "rooms": "T3",
-      "title": "T3 Novo de Luxo com Varanda e 2 Lugares de Garagem | Boavista",
-      "area_sqm": 160,
+      "id": "45605533",
+      "url": "https://www.custojusto.pt/porto/imobiliario/apartamentos/t0-renovado-com-varanda-e-elev-45605533",
+      "image": "https://prod-images.custojusto.pt/gallery/1523370106-t0-renovado-com-varanda-e-elevador.jpg",
+      "price": 700,
+      "rooms": "T0",
+      "title": "T0 renovado com varanda e elevador",
+      "area_sqm": 33,
       "category": "Apartamentos",
-      "location": "Lordelo do Ouro e Massarelos, Porto",
-      "posted_at": "2026-12-18",
+      "location": "Bonfim, Porto",
+      "posted_at": "2026-12-28",
+      "seller_name": "example",
+      "seller_type": "company",
+      "transaction": "let",
+      "price_display": "700 €"
+    },
+    {
+      "id": "45477256",
+      "url": "https://www.custojusto.pt/porto/imobiliario/apartamentos/apartamento-t0-novo-45477256",
+      "image": "https://prod-images.custojusto.pt/gallery/8740485206-apartamento-t0-novo.jpg",
+      "price": 205000,
+      "rooms": "T0",
+      "title": "Apartamento t0 novo",
+      "area_sqm": 36,
+      "category": "Apartamentos",
+      "location": "São Mamede de Infesta e Senhora da Hora, Matosinhos, Porto",
+      "posted_at": "2026-12-28",
       "seller_name": "example",
       "seller_type": "company",
       "transaction": "sell",
-      "price_display": "822 000 €"
+      "price_display": "205 000 €"
     }
   ],
   "pagination": {
-    "next": "https://www.custojusto.pt/portugal/imobiliario?o=2",
+    "next": "https://www.custojusto.pt/portugal/imobiliario/q/porto?o=2",
     "page": 1,
     "per_page": 40,
-    "total_pages": 828,
-    "total_results": 33101
+    "total_pages": 139,
+    "total_results": 5558
   }
 }
 ```
@@ -326,7 +342,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, title, url, price, price_display, location, image, posted_at, category, rooms, area_sqm, transaction, seller_name and seller_type. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -341,7 +357,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].seller_type` | string |  |
 | `results[].transaction` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (ads returned), total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -375,7 +391,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — CustoJusto plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — CustoJusto plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=custojusto-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -391,7 +407,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/custojusto/ad` **200**, `/v2/custojusto/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/custojusto/ad` **200**, `/v2/custojusto/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=custojusto-scraper) for plans.
 
 ### What data does the CustoJusto API return?
 
@@ -419,31 +435,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=custojusto-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=custojusto-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=custojusto-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=custojusto-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>CustoJusto is a trademark of its respective owner. This repository is not affiliated with or endorsed by CustoJusto. Examples are released under the MIT license.</sub>
